@@ -49,11 +49,15 @@ Data type: `String`
 
 Config template to use
 
+Default value: `'resolv.conf.erb'`
+
 ##### <a name="-resolv_conf--use_resolvconf"></a>`use_resolvconf`
 
 Data type: `Boolean`
 
 Wether or not to use resolvconf
+
+Default value: `false`
 
 ##### <a name="-resolv_conf--update_cmd"></a>`update_cmd`
 
@@ -62,11 +66,15 @@ Data type: `Optional[String]`
 Update command to load resolv.conf.
 Only needed on some OS
 
+Default value: `undef`
+
 ##### <a name="-resolv_conf--package"></a>`package`
 
 Data type: `Optional[String]`
 
 Name of the package to install
+
+Default value: `undef`
 
 ##### <a name="-resolv_conf--manage_package"></a>`manage_package`
 
@@ -74,11 +82,15 @@ Data type: `Boolean`
 
 Wether or not a package should be managed
 
+Default value: `false`
+
 ##### <a name="-resolv_conf--package_ensure"></a>`package_ensure`
 
 Data type: `String`
 
 Ensure the state of the managed package
+
+Default value: `'absent'`
 
 ##### <a name="-resolv_conf--domainname"></a>`domainname`
 
@@ -111,4 +123,3 @@ Data type: `String`
 Config file mode
 
 Default value: `'0644'`
-
