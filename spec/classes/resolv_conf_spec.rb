@@ -12,7 +12,7 @@ on_supported_os.each_value do |f|
 
     let :default_params do
       {
-        nameservers: ['192.168.0.1', '192.168.1.1', '192.168.2.1']
+        nameservers: ['192.168.0.1', '192.168.1.1', '192.168.2.1'],
       }
     end
 
@@ -20,20 +20,20 @@ on_supported_os.each_value do |f|
       {
         searchpath: 'example.com',
         nameservers: ['192.168.0.1', '192.168.1.1', '192.168.2.1'],
-        domainname: 'example.com'
+        domainname: 'example.com',
       },
       {
         searchpath: ['example.com', 'example.de'],
         nameservers: ['192.168.0.1', '192.168.1.1', '192.168.2.1'],
         domainname: 'example.com',
-        options: ['timeout:2', 'attempts:3']
+        options: ['timeout:2', 'attempts:3'],
       },
       {
         searchpath: 'example.com',
         nameservers: ['192.168.0.1', '192.168.1.1', '192.168.2.1'],
         domainname: 'example.com',
-        options: ['timeout:2', 'attempts:3']
-      }
+        options: ['timeout:2', 'attempts:3'],
+      },
     ].each do |param_set|
       describe 'when setting searchpath and domainname' do
         let :param_hash do
@@ -59,21 +59,21 @@ on_supported_os.each_value do |f|
     [
       {
         searchpath: 'example.com',
-        nameservers: ['192.168.0.1', '192.168.1.1', '192.168.2.1']
+        nameservers: ['192.168.0.1', '192.168.1.1', '192.168.2.1'],
       },
       {
         searchpath: ['example.com', 'example.de'],
-        nameservers: ['192.168.0.1', '192.168.1.1', '192.168.2.1']
+        nameservers: ['192.168.0.1', '192.168.1.1', '192.168.2.1'],
       },
       {
         searchpath: ['example.com', 'example.de', 'example.de'],
-        nameservers: ['192.168.0.1', '192.168.1.1', '192.168.2.1']
+        nameservers: ['192.168.0.1', '192.168.1.1', '192.168.2.1'],
       },
       {
         searchpath: 'example.com',
         nameservers: ['192.168.0.1', '192.168.1.1', '192.168.2.1'],
-        options: ['timeout:2', 'attempts:3']
-      }
+        options: ['timeout:2', 'attempts:3'],
+      },
     ].each do |param_set|
       describe 'when setting searchpath without domainname' do
         let :param_hash do
@@ -94,7 +94,7 @@ on_supported_os.each_value do |f|
               'ensure' => 'file',
               'owner' => 'root',
               'group' => 0,
-              'mode' => '0644'
+              'mode' => '0644',
             )
           end
 
@@ -103,7 +103,7 @@ on_supported_os.each_value do |f|
               catalogue,
               'file',
               '/etc/resolv.conf',
-              'content'
+              'content',
             )
 
             expected_lines = []
@@ -133,13 +133,13 @@ on_supported_os.each_value do |f|
     [
       {
         nameservers: ['192.168.0.1', '192.168.1.1', '192.168.2.1'],
-        domainname: 'example.com'
+        domainname: 'example.com',
       },
       {
         nameservers: ['192.168.0.1', '192.168.1.1', '192.168.2.1'],
         domainname: 'example.com',
-        options: ['timeout:2', 'attempts:3']
-      }
+        options: ['timeout:2', 'attempts:3'],
+      },
     ].each do |param_set|
       describe 'when setting domainname without searchpath' do
         let :param_hash do
@@ -160,7 +160,7 @@ on_supported_os.each_value do |f|
               'ensure' => 'file',
               'owner' => 'root',
               'group' => 0,
-              'mode' => '0644'
+              'mode' => '0644',
             )
           end
 
@@ -169,10 +169,10 @@ on_supported_os.each_value do |f|
               catalogue,
               'file',
               '/etc/resolv.conf',
-              'content'
+              'content',
             )
             expected_lines = [
-              "domain #{param_hash[:domainname]}"
+              "domain #{param_hash[:domainname]}",
             ]
 
             param_hash[:nameservers].each do |ns|
@@ -192,16 +192,16 @@ on_supported_os.each_value do |f|
 
     [
       {
-        nameservers: ['192.168.0.1', '192.168.1.1', '192.168.2.1']
+        nameservers: ['192.168.0.1', '192.168.1.1', '192.168.2.1'],
       },
       {
         nameservers: ['192.168.0.1', '192.168.1.1', '192.168.2.1'],
-        options: ['timeout:2', 'attempts:3']
+        options: ['timeout:2', 'attempts:3'],
       },
       {
         nameservers: ['192.168.0.1', '192.168.1.1', '192.168.2.1'],
-        options: ['timeout:2', 'attempts:3']
-      }
+        options: ['timeout:2', 'attempts:3'],
+      },
     ].each do |param_set|
       describe 'when setting neither searchpath nor domainname' do
         let :param_hash do
@@ -222,7 +222,7 @@ on_supported_os.each_value do |f|
               'ensure' => 'file',
               'owner' => 'root',
               'group' => 0,
-              'mode' => '0644'
+              'mode' => '0644',
             )
           end
 
@@ -231,10 +231,10 @@ on_supported_os.each_value do |f|
               catalogue,
               'file',
               '/etc/resolv.conf',
-              'content'
+              'content',
             )
             expected_lines = [
-              "domain #{facts[:domain]}"
+              "domain #{facts[:domain]}",
             ]
 
             param_hash[:nameservers].each do |ns|
@@ -255,8 +255,8 @@ on_supported_os.each_value do |f|
     [
       {
         nameservers: ['192.168.0.1', '192.168.1.1', '192.168.2.1'],
-        use_resolvconf: true
-      }
+        use_resolvconf: true,
+      },
     ].each do |param_set|
       describe 'when setting neither searchpath nor domainname' do
         let :param_hash do
@@ -275,7 +275,7 @@ on_supported_os.each_value do |f|
           it do
             is_expected.to contain_file('/etc/resolv.conf').with(
               'ensure' => 'link',
-              'target' => '/run/resolvconf/resolv.conf'
+              'target' => '/run/resolvconf/resolv.conf',
             )
           end
 
@@ -284,7 +284,7 @@ on_supported_os.each_value do |f|
               'ensure' => 'file',
               'owner' => 'root',
               'group' => 0,
-              'mode' => '0644'
+              'mode' => '0644',
             )
           end
 
@@ -293,10 +293,10 @@ on_supported_os.each_value do |f|
               catalogue,
               'file',
               '/run/resolvconf/resolv.conf',
-              'content'
+              'content',
             )
             expected_lines = [
-              "domain #{facts[:domain]}"
+              "domain #{facts[:domain]}",
             ]
 
             param_hash[:nameservers].each do |ns|
@@ -317,8 +317,8 @@ on_supported_os.each_value do |f|
     [
       {
         nameservers: ['192.168.0.1', '192.168.1.1', '192.168.2.1'],
-        mode: '0444'
-      }
+        mode: '0444',
+      },
     ].each do |param_set|
       describe 'when setting neither searchpath nor domainname' do
         let :param_hash do
@@ -339,7 +339,7 @@ on_supported_os.each_value do |f|
               'ensure' => 'file',
               'owner' => 'root',
               'group' => 0,
-              'mode' => '0444'
+              'mode' => '0444',
             )
           end
         end
